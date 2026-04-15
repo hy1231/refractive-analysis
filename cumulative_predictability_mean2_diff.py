@@ -3,6 +3,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import r2_score  # 用于计算 R²
 from sklearn.metrics import mean_squared_error
+import os
+
+# 创建 output 文件夹
+output_dir = './output'
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
+
 # 读取 Excel 文件
 file_path_0_05 = './data/0.05D组.xlsx' 
 file_path_0_25 = './data/0.25D组.xlsx' 
@@ -49,5 +56,5 @@ plt.xlabel('样本数量')
 plt.ylabel('累积均方误差')
 plt.title('累积均方误差图')
 plt.legend()
-plt.savefig("累积均方误差图.png")
+plt.savefig(f"{output_dir}/累积均方误差图.png")
 plt.close()

@@ -2,6 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import r2_score  # 用于计算 R²
+import os
+
+# 创建 output 文件夹
+output_dir = './output'
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
 
 # 读取 Excel 文件
 file_path = './data/0.25D组.xlsx' 
@@ -76,5 +82,5 @@ plt.text(0.05, 0.90, r_squared_text, transform=plt.gca().transAxes, fontsize=12,
 
 # 显示图形
 #plt.show()
-plt.savefig("0.25D组.png")
+plt.savefig(f"{output_dir}/0.25D组.png")
 plt.close()

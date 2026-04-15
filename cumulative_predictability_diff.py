@@ -2,6 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import r2_score  # 用于计算 R²
+import os
+
+# 创建 output 文件夹
+output_dir = './output'
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
 
 # 读取 Excel 文件
 file_path_0_05 = './data/0.05D组.xlsx' 
@@ -59,4 +65,5 @@ plt.ylabel('累积可预测性')
 plt.title('累积可预测性曲线')
 plt.legend()
 plt.grid(True)
-# plt.savefig("aaaaaaaaaaaaaa.png")
+plt.savefig(f"{output_dir}/累积可预测性曲线.png")
+plt.close()
